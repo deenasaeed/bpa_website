@@ -1,0 +1,108 @@
+<!--meta page="plans" title="Plans, pricing & gifts | Marlowby" description="Marlowby boxes start at $29. Compare Petite, Signature and Reserve, take a three-question quiz to find your box, or give a prepaid gift plan." -->
+    <section class="page-hero" aria-labelledby="pageTitle">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">Plans &amp; gifts</li></ol></nav>
+        <div class="page-hero-card">
+          <span class="page-tab" aria-hidden="true">Plans &amp; pricing</span>
+          <div>
+            <p class="eyebrow">Plans &amp; gifts</p>
+            <h1 id="pageTitle">Plans &amp; pricing</h1>
+            <p class="lead">Every plan gets the same city, the same field guide and the same cultural experience. Bigger boxes simply hold more of the city. Pre-order today and pay nothing until January 4, 2027.</p>
+          </div>
+          <figure class="page-photo print-frame"><span class="tape-strip" aria-hidden="true"></span><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Postcards_%28Unsplash%29.jpg/960px-Postcards_%28Unsplash%29.jpg" alt="A spread of illustrated postcards" width="960" height="640" loading="lazy" decoding="async"><figcaption>Three sizes, one city a month</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PLANS (boarding passes) ============ -->
+    <section class="section" id="plans" aria-labelledby="plansTitle">
+      <div class="wrap sheet">
+        <header class="section-head center reveal">
+          <p class="eyebrow">Plans</p>
+          <h2 id="plansTitle">Choose a box size</h2>
+          <p class="sub">Pay monthly, or pay for several boxes at once and save on every one.</p>
+          <div class="billing" role="group" aria-label="Billing length">
+            <button class="seg is-active" data-bill="1" aria-pressed="true">Monthly</button>
+            <button class="seg" data-bill="3" aria-pressed="false">3 months <em>−8%</em></button>
+            <button class="seg" data-bill="12" aria-pressed="false">12 months <em>−15%</em></button>
+          </div>
+        </header>
+        <div class="plan-grid reveal" id="planGrid"></div>
+        <p class="fine center">Prices are per box in US dollars. This is a demo site: no payment is ever collected.</p>
+      </div>
+    </section>
+
+    <!-- ============ COMPARE ============ -->
+    <section class="section" id="compare" aria-labelledby="compareTitle">
+      <div class="wrap sheet sheet-grid">
+        <header class="section-head reveal">
+          <p class="eyebrow">Side by side</p>
+          <h2 id="compareTitle">Compare all three</h2>
+        </header>
+        <div class="table-scroll reveal" tabindex="0" role="region" aria-labelledby="compareTitle">
+          <table class="compare" id="compareTable"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ QUIZ ============ -->
+    <section class="section" id="quiz" aria-labelledby="quizTitle">
+      <div class="wrap sheet sheet-lined">
+        <div class="quiz-grid">
+          <header class="reveal">
+            <p class="eyebrow">Plan finder</p>
+            <h2 id="quizTitle">Find your box in three questions</h2>
+            <p class="sub">Three quick questions about who it's for and your budget.</p>
+          </header>
+          <div class="quiz index-card reveal" id="quizCard" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GIFTS ============ -->
+    <section class="section" id="gifts" aria-labelledby="giftsTitle">
+      <div class="wrap sheet">
+        <header class="section-head split reveal">
+          <div>
+            <p class="eyebrow">Gifts</p>
+            <h2 id="giftsTitle">Gift plans: 3, 6 or 12 months</h2>
+          </div>
+          <p class="sub">Gift plans are paid once and never renew on their own. We add a handwritten card and leave prices off the packing slip.</p>
+        </header>
+        <div class="gift-builder reveal">
+          <form class="gift-form" id="giftForm" novalidate>
+            <fieldset>
+              <legend>1. Choose a size</legend>
+              <div class="seg-row" id="giftPlans"></div>
+            </fieldset>
+            <fieldset>
+              <legend>2. Choose how long</legend>
+              <div class="gift-lengths" id="giftLengths"></div>
+            </fieldset>
+            <label class="field">3. First box
+              <select id="giftStart"></select>
+            </label>
+          </form>
+          <div class="gift-tag" id="giftTag" aria-live="polite">
+            <span class="tag-hole" aria-hidden="true"></span>
+            <p class="gift-to">A gift of</p>
+            <p class="gift-what" id="giftWhat"></p>
+            <p class="gift-price" id="giftPrice"></p>
+            <p class="gift-save" id="giftSave"></p>
+            <button class="btn btn-accent btn-block" id="giftBuy" type="button">Give this gift</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="nextTitle">
+      <div class="wrap next-steps reveal">
+        <h2 id="nextTitle" class="sr">Where to next</h2>
+        <a class="next-card" href="route.html"><span class="next-num">04</span><span><small>Next page</small>The 2027 route</span><span aria-hidden="true">→</span></a>
+        <a class="next-card" href="faq.html"><span class="next-num">07</span><span><small>Questions about billing?</small>Read the FAQ</span><span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "Product", "name": "Marlowby monthly city box", "description": "A monthly subscription box of local goods, small businesses and cultural experiences from a different US city.", "brand": {"@type": "Brand", "name": "Marlowby"}, "offers": [{"@type": "Offer", "name": "Petite box", "description": "A smaller taste of each city", "price": "29", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder"}, {"@type": "Offer", "name": "Signature box", "description": "The full Marlowby experience", "price": "44", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder"}, {"@type": "Offer", "name": "Reserve box", "description": "Our most generous box", "price": "69", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder"}]}
+    </script>

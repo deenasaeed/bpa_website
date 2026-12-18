@@ -1,0 +1,118 @@
+<!--meta page="makers" title="Meet the makers | Marlowby" description="The 48 independent businesses on Marlowby's 2027 route: coffee roasters, candle makers, potters, bakers and printers in twelve US cities." -->
+    <section class="page-hero" aria-labelledby="pageTitle">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">Makers</li></ol></nav>
+        <div class="page-hero-card">
+          <span class="page-tab" aria-hidden="true">Makers</span>
+          <div>
+            <p class="eyebrow">Our makers</p>
+            <h1 id="pageTitle">Meet the makers</h1>
+            <p class="lead">Forty-eight independent shops, studios and kitchens, all owned by people who call their city home. We pay every one of them a fair price, up front.</p>
+          </div>
+          <figure class="page-photo print-frame"><span class="tape-strip" aria-hidden="true"></span><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Making_pottery_%28Unsplash%29.jpg/960px-Making_pottery_%28Unsplash%29.jpg" alt="Hands shaping a clay bowl on a potter's wheel" width="960" height="640" loading="lazy" decoding="async"><figcaption>48 independent shops</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DIRECTORY ============ -->
+    <section class="section" id="directory" aria-labelledby="dirTitle">
+      <div class="wrap sheet">
+        <header class="section-head split reveal">
+          <div>
+            <p class="eyebrow">Directory</p>
+            <h2 id="dirTitle">Find a maker</h2>
+          </div>
+          <p class="sub">Search by name or product, filter by craft, then choose a maker to see the box they'll be in.</p>
+        </header>
+        <div class="toolbar reveal">
+          <div class="filters" id="makerFilters" role="group" aria-label="Filter makers by craft"></div>
+          <div class="toolbar-right">
+            <label class="search">
+              <span class="sr">Search makers</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <input type="search" id="makerSearch" placeholder="Search makers or products">
+            </label>
+          </div>
+        </div>
+        <p class="result-count" id="makerCount" role="status"></p>
+        <ul class="maker-grid" id="makerGrid"></ul>
+        <p class="empty" id="makerEmpty" hidden>No makers match that search. Try “honey” or “candle”.</p>
+        <div class="center more-row"><button class="btn btn-ghost" id="makerMore" aria-controls="makerGrid">Show all makers</button></div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURED MAKER STORY ============ -->
+    <section class="section" aria-labelledby="storyTitle">
+      <div class="wrap sheet sheet-lined">
+        <div class="story">
+          <figure class="story-photo print-frame reveal">
+            <span class="tape-strip" aria-hidden="true"></span>
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Baristas_at_work_%28Unsplash%29.jpg/960px-Baristas_at_work_%28Unsplash%29.jpg" alt="Baristas at work in a small coffee roastery" width="960" height="640" loading="lazy" decoding="async">
+            <figcaption class="story-caption">Barton Springs Roasters, East Austin (illustrative photo)</figcaption>
+          </figure>
+          <div class="reveal">
+            <p class="eyebrow">Maker story · January box</p>
+            <h2 id="storyTitle">A coffee roaster in a converted garage</h2>
+            <p>Barton Springs Roasters started with a secondhand roaster and a garage two miles from the springs. Today they roast about 200 pounds a week, mostly for neighbors who walk over on Saturday mornings.</p>
+            <dl class="qa">
+              <dt>Why say yes to Marlowby?</dt>
+              <dd>“Being paid up front changes everything for a shop our size. We can buy beans for the January box without waiting on an invoice.”</dd>
+              <dt>What's in the box?</dt>
+              <dd>An 8-ounce bag of our single-origin roast, ground fresh the week the box ships.</dd>
+              <dt>Favorite thing about Austin?</dt>
+              <dd>“Nobody here is in a hurry before noon. That's when coffee matters most.”</dd>
+            </dl>
+            <p class="fine">Barton Springs Roasters is a fictional business created as sample content.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NOMINATE ============ -->
+    <section class="section" id="nominate" aria-labelledby="nomTitle">
+      <div class="wrap sheet">
+        <div class="form-grid">
+          <header class="reveal">
+            <p class="eyebrow">For businesses</p>
+            <h2 id="nomTitle">Nominate a maker</h2>
+            <p class="sub">Tell us about an independent business in your city. Our scouts read every nomination and visit each city about six months before its box ships.</p>
+          </header>
+          <form class="note-form index-card reveal" id="nomForm" novalidate>
+            <span class="tape tape-l" aria-hidden="true"></span><span class="tape tape-r" aria-hidden="true"></span>
+            <div class="two">
+              <label class="field">Business name
+                <input id="nBiz" required autocomplete="organization">
+                <small class="err" data-for="nBiz"></small>
+              </label>
+              <label class="field">City and state
+                <input id="nCity" required placeholder="e.g. Tulsa, OK">
+                <small class="err" data-for="nCity"></small>
+              </label>
+            </div>
+            <label class="field">What do they make?
+              <select id="nType">
+                <option>Food &amp; drink</option><option>Home goods</option><option>Paper &amp; print</option><option>Clothing &amp; gear</option><option>Something else</option>
+              </select>
+            </label>
+            <label class="field">Why should they be in a box?
+              <textarea id="nWhy" rows="3" required maxlength="400"></textarea>
+              <small class="err" data-for="nWhy"></small>
+            </label>
+            <label class="field">Your email
+              <input id="nEmail" type="email" required autocomplete="email">
+              <small class="err" data-for="nEmail"></small>
+            </label>
+            <button class="btn btn-accent" type="submit">Send nomination</button>
+            <p class="form-msg" id="nomMsg" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="nextTitle">
+      <div class="wrap next-steps reveal">
+        <h2 id="nextTitle" class="sr">Where to next</h2>
+        <a class="next-card" href="about.html"><span class="next-num">06</span><span><small>Next page</small>About us</span><span aria-hidden="true">→</span></a>
+        <a class="next-card" href="route.html"><span class="next-num">04</span><span><small>See them on</small>The 2027 route</span><span aria-hidden="true">→</span></a>
+      </div>
+    </section>
