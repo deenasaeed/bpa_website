@@ -7,8 +7,8 @@
    lat/lon place each city on the hand-drawn US map. */
 const CITIES = [
   { id: "austin", name: "Austin, TX", state: "Texas", region: "South", month: "January", hue: 18, lat: 30.27, lon: -97.74,
-    tagline: "Live music, tacos and weird in the best way.",
-    blurb: "Austin's makers blend Tex-Mex heat with hill-country calm. This box is built for slow mornings and loud nights.",
+    tagline: "Coffee, chipotle salsa, a cedar candle and letterpress postcards.",
+    blurb: "Four goods from East and South Austin makers, plus a listening card of songs picked by local venue owners.",
     experience: { title: "Live-music listening card", text: "A 20-song playlist picked by East Austin venue owners, plus a fold-out map of the city's best murals." },
     nonprofit: "an East Austin youth music program",
     makers: [
@@ -18,8 +18,8 @@ const CITIES = [
       { n: "Eastside Print Shop", i: "Letterpress postcard set", t: "Paper" }
     ] },
   { id: "portland", name: "Portland, OR", state: "Oregon", region: "West", month: "February", hue: 160, lat: 45.52, lon: -122.68,
-    tagline: "Rain, roasters and rose gardens.",
-    blurb: "Portland makers lean cozy: small-batch teas, hand-thrown mugs and chocolate worth the drizzle.",
+    tagline: "Lavender Earl Grey, a hand-thrown mug, dark chocolate and wool coasters.",
+    blurb: "Four goods from Portland makers, plus a reading list from a neighborhood bookseller.",
     experience: { title: "Rainy-day reading list", text: "Six books chosen by a neighborhood bookseller, with a bookmark pressed from Portland rose petals." },
     nonprofit: "a Portland community garden network",
     makers: [
@@ -29,8 +29,8 @@ const CITIES = [
       { n: "Alberta Street Stitch", i: "Wool coaster pair", t: "Home" }
     ] },
   { id: "nashville", name: "Nashville, TN", state: "Tennessee", region: "South", month: "March", hue: 35, lat: 36.16, lon: -86.78,
-    tagline: "Hot chicken heat and honky-tonk heart.",
-    blurb: "A box with a little twang: cayenne, cornbread mix and a handmade guitar-pick keychain.",
+    tagline: "Hot sauce, cornbread mix, wildflower honey and a leather keychain.",
+    blurb: "Four goods from Nashville makers, plus a recording of three local songwriters.",
     experience: { title: "Songwriter night, recorded", text: "A private recording of three local songwriters, plus a two-step dance card for your kitchen floor." },
     nonprofit: "a Nashville music-education fund",
     makers: [
@@ -40,8 +40,8 @@ const CITIES = [
       { n: "Honey & Hymn Apiary", i: "Wildflower honey jar", t: "Sweet" }
     ] },
   { id: "denver", name: "Denver, CO", state: "Colorado", region: "West", month: "April", hue: 205, lat: 39.74, lon: -104.99,
-    tagline: "Mile-high, mountain-town makers.",
-    blurb: "Trail-ready treats and cozy cabin goods, all made within sight of the Rockies.",
+    tagline: "Granola, a cold-brew kit, juniper soap and a 5×7 mountain print.",
+    blurb: "Four goods from Denver makers, plus a guide to five sunrise hikes near the city.",
     experience: { title: "Front Range sunrise guide", text: "Five easy sunrise hikes near the city, with a pocket trail map and a camp-coffee recipe." },
     nonprofit: "a Colorado trail-care crew",
     makers: [
@@ -51,8 +51,8 @@ const CITIES = [
       { n: "Alpenglow Art", i: "Mountain print, 5×7", t: "Paper" }
     ] },
   { id: "chicago", name: "Chicago, IL", state: "Illinois", region: "Midwest", month: "May", hue: 215, lat: 41.88, lon: -87.63,
-    tagline: "Deep-dish dreams and lakeside style.",
-    blurb: "Windy City makers bring bold flavor, bright design and a good dose of Midwest warmth.",
+    tagline: "Sea-salt caramels, chile-lime seasoning, a planter and a skyline notebook.",
+    blurb: "Four goods from Chicago makers in Pilsen, Wicker Park and the Loop, plus a river architecture audio walk.",
     experience: { title: "River architecture audio tour", text: "A 30-minute audio walk along the river, narrated by a local architecture student." },
     nonprofit: "a South Side neighborhood arts center",
     makers: [
@@ -62,8 +62,8 @@ const CITIES = [
       { n: "Pilsen Spice Market", i: "Chile-lime seasoning", t: "Pantry" }
     ] },
   { id: "asheville", name: "Asheville, NC", state: "North Carolina", region: "South", month: "June", hue: 120, lat: 35.6, lon: -82.55,
-    tagline: "Blue Ridge crafts and creative folks.",
-    blurb: "Mountain-made goods: small-batch kombucha starters, woodwork and wildflower everything.",
+    tagline: "A kombucha starter, apple butter, a maple spoon and an indigo bandana.",
+    blurb: "Four goods from Asheville makers, plus a playlist of Blue Ridge fiddle music.",
     experience: { title: "Old-time fiddle session", text: "A porch-session playlist from Blue Ridge fiddlers and a wildflower-spotting card for your next walk." },
     nonprofit: "a Blue Ridge craft-school scholarship",
     makers: [
@@ -73,8 +73,8 @@ const CITIES = [
       { n: "Riverbend Dyeworks", i: "Indigo bandana", t: "Gear" }
     ] },
   { id: "phoenix", name: "Phoenix, AZ", state: "Arizona", region: "West", month: "July", hue: 12, lat: 33.45, lon: -112.07,
-    tagline: "Desert sun, sage and citrus.",
-    blurb: "Sun-baked flavors and desert-inspired design for the warmest month of the year.",
+    tagline: "Blood-orange marmalade, cold-brew concentrate, a sage candle and a tile coaster.",
+    blurb: "Four goods from Phoenix and Mesa makers, plus a July star chart for desert skies.",
     experience: { title: "Desert night-sky chart", text: "A glow-in-the-dark star chart for July skies and a guide to the Sonoran Desert's night sounds." },
     nonprofit: "a Phoenix desert-restoration group",
     makers: [
@@ -84,8 +84,8 @@ const CITIES = [
       { n: "Mesa Mosaic", i: "Tile coaster", t: "Home" }
     ] },
   { id: "boston", name: "Boston, MA", state: "Massachusetts", region: "Northeast", month: "August", hue: 250, lat: 42.36, lon: -71.06,
-    tagline: "Harbor flavors and historic charm.",
-    blurb: "New England classics, reinvented: cranberry, maple, and cozy knit goods ahead of fall.",
+    tagline: "Maple shortbread, cranberry relish, a candle and a hand-knit hat.",
+    blurb: "Four goods from Boston makers, plus a 16-clue Freedom Trail history hunt.",
     experience: { title: "Freedom Trail scavenger hunt", text: "A 16-clue history hunt you can play on the real trail or at home with the included photo cards." },
     nonprofit: "a Boston harbor clean-up program",
     makers: [
@@ -95,8 +95,8 @@ const CITIES = [
       { n: "Back Bay Knitworks", i: "Hand-knit hat", t: "Gear" }
     ] },
   { id: "newyork", name: "New York, NY", state: "New York", region: "Northeast", month: "September", hue: 280, lat: 40.71, lon: -74.0,
-    tagline: "Five boroughs, five hundred flavors.",
-    blurb: "From Gowanus pickles to Queens spice blends: the city that never sleeps, in one box.",
+    tagline: "Pickles, za'atar, hot honey and a pocket notebook.",
+    blurb: "Four goods from makers in Brooklyn, Queens, the Bronx and Harlem, plus a five-borough food map.",
     experience: { title: "Five-borough food crawl", text: "One must-try dish in each borough, mapped by subway stop, with a recipe to make the sixth at home." },
     nonprofit: "a Bronx community food pantry",
     makers: [
@@ -106,8 +106,8 @@ const CITIES = [
       { n: "Harlem Honey Roasters", i: "Hot honey", t: "Sweet" }
     ] },
   { id: "minneapolis", name: "Minneapolis, MN", state: "Minnesota", region: "Midwest", month: "October", hue: 195, lat: 44.98, lon: -93.27,
-    tagline: "Lakes, lefse and cold-weather comfort.",
-    blurb: "Prepare for winter with Minnesota-made wool, wild rice soup and baked goods that hug back.",
+    tagline: "Wild rice soup mix, cardamom bun mix, wool socks and a birch candle.",
+    blurb: "Four goods from Minneapolis makers, plus a walking guide to the Chain of Lakes.",
     experience: { title: "Lake-loop autumn guide", text: "A walking guide to the Chain of Lakes in fall color, plus a cozy cardamom-bun baking video." },
     nonprofit: "a Minneapolis winter-coat drive",
     makers: [
@@ -117,8 +117,8 @@ const CITIES = [
       { n: "Mill City Candles", i: "Birch & smoke candle", t: "Home" }
     ] },
   { id: "miami", name: "Miami, FL", state: "Florida", region: "South", month: "November", hue: 330, lat: 25.76, lon: -80.19,
-    tagline: "Cafecito, citrus and Art Deco color.",
-    blurb: "Sunshine in a box: Cuban coffee, key lime treats and bright, bold prints for gray months.",
+    tagline: "Cafecito grounds, key lime cookies, an Art Deco tea towel and a mango candle.",
+    blurb: "Four goods from Miami makers, plus a cafecito how-to and a beginner salsa video from Little Havana.",
     experience: { title: "Cafecito ritual & salsa class", text: "How to make a proper cafecito, plus a beginner salsa-dance video from a Little Havana studio." },
     nonprofit: "a Miami coral-reef restoration project",
     makers: [
@@ -128,8 +128,8 @@ const CITIES = [
       { n: "Wynwood Wax", i: "Mango candle", t: "Home" }
     ] },
   { id: "seattle", name: "Seattle, WA", state: "Washington", region: "West", month: "December", hue: 185, lat: 47.61, lon: -122.33,
-    tagline: "Coffee, cedar and cozy evenings.",
-    blurb: "A rainy-season box: smoked salmon jerky, cedar-smoked salt and warm drinks for long nights.",
+    tagline: "Smoked salmon jerky, cedar-smoked salt, cocoa and a ceramic ornament.",
+    blurb: "Four goods from Seattle makers, plus a pocket sketchbook with ferry-ride drawing prompts.",
     experience: { title: "Ferry-ride sketchbook", text: "Twelve drawing prompts inspired by a ferry ride across Puget Sound, in a pocket-size sketchbook." },
     nonprofit: "a Seattle youth sailing program",
     makers: [
@@ -144,6 +144,20 @@ const CITIES = [
    photoURL(key, width) builds a Commons thumbnail link; width must be
    one of Wikimedia's standard sizes (330, 500, 960, 1280).
    Every photo is credited on the Credits page. */
+/* Product cut-outs in the home-page box (img/products). The team cut each product out of
+   the original photo with macOS's subject cut-out and printed our makers' labels over
+   the bag and jar, so no real brand shows. */
+const PRODUCT_PHOTOS = [
+  { alt: "Kraft coffee bag (cut out, label replaced)", by: "Infrogmation of New Orleans", lic: "CC BY-SA 4.0",
+    url: "https://commons.wikimedia.org/wiki/File:Coffee_%26_Chicory_blend_package_from_Try-Me_Coffee,_New_Orleans.jpg" },
+  { alt: "Jar of red peppers, used as the salsa jar (cut out, label added)", by: "fugzu (Flickr)", lic: "CC BY 2.0",
+    url: "https://www.flickr.com/photos/70253321@N00/2822294001" },
+  { alt: "White candle in a glass (cut out)", by: "Amicageniale01", lic: "CC BY-SA 4.0",
+    url: "https://commons.wikimedia.org/wiki/File:Candle_With_Gold_Stand.jpg" },
+  { alt: "Postcard of Iuka, Mississippi (Cooper Postcard Collection)", by: "Mississippi Department of Archives and History", lic: "No known copyright restrictions",
+    url: "https://commons.wikimedia.org/wiki/File:Collection-_Cooper_Postcard_Collection_(15464365628).jpg" }
+];
+
 const PHOTOS = {
   austin: { path: "d/da/Austin_August_2019_19_%28skyline_and_Lady_Bird_Lake%29.jpg", alt: "Downtown Austin skyline across Lady Bird Lake on a sunny day", by: "Michael Barera", lic: "CC BY-SA 4.0", file: "File:Austin_August_2019_19_(skyline_and_Lady_Bird_Lake).jpg" },
   portland: { path: "5/50/Portland_panorama3.jpg", alt: "Downtown Portland and a Willamette River bridge under a blue sky", by: "Eric Baetscher", lic: "CC BY-SA 2.5", file: "File:Portland_panorama3.jpg" },
@@ -186,29 +200,29 @@ const UNBOX = [
   { art: "postcards", photo: "postcards", kind: "Paper goods", name: "Letterpress postcards", maker: "Eastside Print Shop",
     text: "Six postcards printed on a 1950s press, one for each Austin neighborhood. Send one, keep the rest." },
   { art: "record", photo: "record", kind: "Cultural experience", name: "Live-music listening card", maker: "Picked by East Austin venues",
-    text: "Every box includes one way to experience the city, not just taste it. Austin's is a venue-picked playlist and a mural walking map." },
+    text: "Every box includes one non-food item about the city. Austin's is a venue-picked playlist and a mural walking map." },
   { art: "guide", photo: "guide", kind: "In every box", name: "Field guide & map", maker: "Written by Marlowby",
     text: "A pocket field guide with each maker's story, ingredient lists, and a fold-out map so you can visit them in person someday." }
 ];
 
 const PLANS = [
-  { id: "petite", name: "Petite", price: 29, tag: "A smaller taste of each city", size: "3–4 goods",
+  { id: "petite", name: "Petite", price: 29, tag: "Three goods from each city", size: "3 goods",
     give: 1,
-    perks: ["3–4 local goods", "Field guide & map", "Cultural experience card", "Free shipping", "$1 to a local nonprofit"] },
-  { id: "signature", name: "Signature", price: 44, tag: "The full Marlowby experience", featured: true, size: "5–6 goods", give: 1,
-    perks: ["5–6 local goods", "One full-size hero item", "Field guide & map", "Cultural experience card", "Allergy-friendly swaps", "$1 to a local nonprofit"] },
-  { id: "reserve", name: "Reserve", price: 69, tag: "Our most generous box", size: "7–9 goods", give: 2,
-    perks: ["7–9 local goods", "Two hero items + a keepsake", "Field guide & map", "Cultural experience card", "Live online maker meet-up", "$2 to a local nonprofit"] }
+    perks: ["3 local goods", "Field guide & map", "Cultural experience card", "Free shipping", "$1 to a local nonprofit"] },
+  { id: "signature", name: "Signature", price: 44, tag: "Four or five goods, one full-size", featured: true, size: "4–5 goods", give: 1,
+    perks: ["4–5 local goods", "One full-size item", "Field guide & map", "Cultural experience card", "Allergy-friendly swaps", "$1 to a local nonprofit"] },
+  { id: "reserve", name: "Reserve", price: 69, tag: "Six to eight goods and a keepsake", size: "6–8 goods", give: 2,
+    perks: ["6–8 local goods", "Two full-size items + a keepsake", "Field guide & map", "Cultural experience card", "Live online maker meet-up", "$2 to a local nonprofit"] }
 ];
 
 const BILL_DISCOUNT = { 1: 0, 3: 0.08, 12: 0.15 };
 
 /* Side-by-side plan comparison. true = included, false = not included, text = detail. */
 const COMPARE = [
-  { label: "Local goods per box", v: ["3–4", "5–6", "7–9"] },
+  { label: "Local goods per box", v: ["3", "4–5", "6–8"] },
   { label: "Field guide & fold-out map", v: [true, true, true] },
   { label: "Cultural experience card", v: [true, true, true] },
-  { label: "Full-size hero item", v: [false, "1", "2"] },
+  { label: "Full-size items", v: [false, "1", "2"] },
   { label: "Allergy-friendly swaps", v: [false, true, true] },
   { label: "Collector's keepsake", v: [false, false, true] },
   { label: "Live online maker meet-up", v: [false, false, true] },
@@ -262,7 +276,7 @@ const FAQ = [
   { topic: "The box", q: "How does Marlowby pick each city?",
     a: "Our scouts visit farmers markets, studios and shops across the country. We pick cities with strong maker scenes and rotate regions, so over a year you travel everywhere from the Pacific Northwest to South Florida." },
   { topic: "The box", q: "What is a cultural experience card?",
-    a: "Every box includes one way to experience the city, not just taste it: a venue-picked playlist from Austin, an audio architecture walk in Chicago, a star chart for the Phoenix desert. Most use a QR code, and all work from home." },
+    a: "Every box includes one non-food item about the city: a venue-picked playlist from Austin, an audio architecture walk in Chicago, a star chart for the Phoenix desert. Most use a QR code, and all work from home." },
   { topic: "The box", q: "Can I see what's inside before it ships?",
     a: "Yes. On the 10th of the month before, we email a first look at the city and its makers. If it's not for you, you can skip that month. For the launch box, the Austin first look goes out December 21, 2026, and orders for it close December 28." },
   { topic: "Shipping", q: "When do boxes ship?",
@@ -271,6 +285,10 @@ const FAQ = [
     a: "Not at launch. We plan to add Alaska and Hawaii in late 2027. Join the launch list and we'll tell you first." },
   { topic: "Shipping", q: "Is the packaging recyclable?",
     a: "All of it. Boxes are recycled kraft board, the padding is paper, and the tape is paper too. There is no plastic in any Marlowby box." },
+  { topic: "Shipping", q: "What if something arrives damaged?",
+    a: "Send us a photo through the contact form within 14 days. We'll replace the item, or refund its share of the box price if it's no longer available." },
+  { topic: "Skip & cancel", q: "Can I get a refund?",
+    a: "If you cancel before a box ships, you aren't charged for it. Shipped boxes can't be returned because most items are food, but damaged or missing items are replaced or refunded. See our terms of sale for details." },
   { topic: "Food & allergies", q: "What if I have a food allergy?",
     a: "Tell us when you sign up. Every product lists its ingredients, and Signature and Reserve boxes can swap out common allergens like nuts, dairy and gluten." },
   { topic: "Food & allergies", q: "Is everything in the box food?",

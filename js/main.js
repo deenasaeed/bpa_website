@@ -12,6 +12,18 @@
 (() => {
   "use strict";
 
+  /* A reload always opens at the top of the page (the hero), not wherever the
+     browser last was or the #section a "skip" link left in the address bar.
+     Links from other pages to a section (faq.html#contact) still jump there. */
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  const navEntry = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+  if (navEntry && navEntry.type === "reload") {
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    const toTopNow = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    toTopNow();
+    window.addEventListener("load", () => { toTopNow(); requestAnimationFrame(toTopNow); }, { once: true });
+  }
+
   /* ---------- 1. Helpers ---------- */
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -230,7 +242,15 @@
         : `<label class="field field-tight">Billing<select id="subBill"><option value="1">Monthly</option><option value="3">Every 3 months (save 8%)</option><option value="12">Every 12 months (save 15%)</option></select></label>`);
     $("#subBill").value = sel.gift || sel.bill;
     $$("input[name=plan]").forEach(r => r.addEventListener("change", () => { sel.plan = r.value; }));
-    $("#subBill").addEventListener("change", e => { if (sel.gift) sel.gift = +e.target.value; else sel.bill = +e.target.value; renderChoices(); });
+    $("#subBill").addEventListener("change", e => { if (sel.gift) sel.gift = +e.target.value; else sel.bill = +e.target.value; renderChoices(); setTermsText(); });
+  }
+  /* Consent text has to match how the order is paid. */
+  function setTermsText() {
+    $("#termsText").textContent = sel.gift
+      ? `The gift is paid once, before the first box ships. It ends after ${sel.gift} boxes and does not renew.`
+      : sel.bill === 1
+        ? "I'm charged when each box ships, and I can skip or cancel any month."
+        : `I'm charged for ${sel.bill} boxes when the first of them ships. The plan renews every ${sel.bill} months until I cancel.`;
   }
   function renderStartOptions() {
     $("#subStart").innerHTML = CITIES.map((c, i) => `<option value="${c.id}">${monthLabel(c)}: ${c.name}${i === 0 ? " (launch box)" : ""}</option>`).join("");
@@ -247,7 +267,7 @@
     $("#subNext").textContent = n === 2 ? (sel.gift ? "Confirm gift" : "Confirm order") : "Continue";
     $("#subActions").hidden = n === 3;
     $("#subSteps").hidden = n === 3;
-    $("#smTitle").textContent = [sel.gift ? "Give a Marlowby gift" : "Order your first box", sel.gift ? "You and the lucky recipient" : "Tell us about you", "Review & confirm", "Confirmed"][n];
+    $("#smTitle").textContent = [sel.gift ? "Give a Marlowby gift" : "Order your first box", sel.gift ? "Your details and the recipient's" : "Your details", "Review & confirm", "Confirmed"][n];
     $("#smTitle").classList.toggle("sr", n === 3);
   }
   function openSubscribe(opts = {}) {
@@ -261,6 +281,8 @@
     $("#giftFields").hidden = !sel.gift;                     // gift plans ask who the box is for
     $("#giftAsk").hidden = !!sel.gift;
     $("#doneStamp").innerHTML = `Confirmed<br><b>${sel.gift ? "Gift" : "Order"}</b>`;
+    $("#shipLegend").textContent = sel.gift ? "Recipient's shipping address" : "Shipping address";
+    setTermsText();
     renderChoices(); renderStartOptions(); showPane(0);
     subModal.showModal();
   }
@@ -273,6 +295,9 @@
   const subRules = {
     fName: v => v.trim().length >= 2 ? "" : "Please enter your full name.",
     fEmail: v => EMAIL.test(v.trim()) ? "" : "Enter a valid email, like name@example.com.",
+    fStreet: v => v.trim().length >= 5 ? "" : "Please enter a street address.",
+    fCity: v => v.trim().length >= 2 ? "" : "Please enter a city.",
+    fState: v => /^[A-Za-z]{2}$/.test(v.trim()) ? "" : "Use the 2-letter state code, like TX.",
     fZip: v => /^\d{5}$/.test(v) ? "" : "ZIP code must be 5 digits.",
     fTerms: (v, el) => el.checked ? "" : "Please check the box to continue."
   };
@@ -280,6 +305,7 @@
     fRName: v => v.trim().length >= 2 ? "" : "Please enter the recipient's name.",
     fREmail: v => EMAIL.test(v.trim()) ? "" : "Enter the recipient's email, like name@example.com."
   };
+  $("#fState").addEventListener("input", e => { e.target.value = e.target.value.replace(/[^a-z]/gi, "").toUpperCase(); });
   $("#fZip").addEventListener("input", e => { e.target.value = e.target.value.replace(/\D/g, ""); });
 
   function renderSummary() {
@@ -290,6 +316,7 @@
     $("#subSummary").innerHTML = `<dl>
       <dt>Name</dt><dd>${esc($("#fName").value)}</dd>
       <dt>Email</dt><dd>${esc($("#fEmail").value)}</dd>
+      <dt>${sel.gift ? "Ship to" : "Shipping address"}</dt><dd>${esc($("#fStreet").value.trim())}, ${esc($("#fCity").value.trim())}, ${esc($("#fState").value)} ${esc($("#fZip").value)}</dd>
       <dt>Plan</dt><dd>${p.name} (${p.size})</dd>
       <dt>First box</dt><dd>${start.name}</dd>
       <dt>Ships</dt><dd>${fmtDate(shipDate(start))}</dd>
@@ -297,7 +324,7 @@
                  : `<dt>Gift</dt><dd>${$("#fGift").value === "yes" ? "Yes, with a handwritten card" : "No"}</dd>`}
       <dt>Per box</dt><dd>${money(perBox())}</dd>
       <dt>${sel.gift ? "Gift boxes, paid once" : "Boxes per payment"}</dt><dd>${boxes}</dd>
-      <dt>Charged when it ships</dt><dd>${money(total)}</dd>
+      <dt>${sel.gift ? "Charged before the first box ships" : "Charged when it ships"}</dt><dd>${money(total)}</dd>
       <dt class="total">Due today</dt><dd class="total">$0.00</dd></dl>
       <p class="fine">Nothing is charged today. We'll email a secure payment link before your first box ships.</p>`;
   }
@@ -309,7 +336,7 @@
       const start = cityById($("#subStart").value);
       $("#doneTitle").textContent = "Thanks, " + $("#fName").value.trim().split(" ")[0] + ". Your order is in.";
       $("#doneText").textContent = sel.gift
-        ? `${$("#fRName").value.trim()}'s first box, from ${start.name}, ships ${fmtDate(shipDate(start))}, with your note on a handwritten card. We'll send your receipt to ${$("#fEmail").value.trim()}.`
+        ? `${$("#fRName").value.trim()}'s first box, from ${start.name}, ships ${fmtDate(shipDate(start))}${$("#fRMsg").value.trim() ? ", with your note on a handwritten card" : ""}. We'll send your receipt to ${$("#fEmail").value.trim()}.`
         : `Your first box, from ${start.name}, ships ${fmtDate(shipDate(start))}. We'll email ${$("#fEmail").value.trim()} before then.`;
       showPane(3);
       $("#subModal [data-close].btn").focus();
@@ -360,7 +387,7 @@
     });
   }
   simpleForm("newsForm", { newsEmail: v => EMAIL.test(v.trim()) ? "" : "Enter a valid email address." }, "newsMsg",
-    () => "You're on the list! Your first postcard lands before the launch box ships on January 4.");
+    () => "Thanks. The first email arrives on December 21.");
   simpleForm("nomForm", {
     nBiz: v => v.trim().length >= 2 ? "" : "Please enter the business name.",
     nCity: v => /\S+,\s*\S+/.test(v) ? "" : "Enter a city and state, like Tulsa, OK.",
@@ -448,7 +475,7 @@
       count.textContent = i < 0 ? `0 of ${UNBOX.length} unpacked` : `${i + 1} of ${UNBOX.length} unpacked`;
       const it = UNBOX[Math.max(i, 0)];
       detail.innerHTML = i < 0
-        ? `<p class="ud-kind">Box No. 01 · ships January 4, 2027</p><h3>Six things from Austin</h3><p>Four local goods, a cultural experience and a field guide. Signature boxes add a full-size hero item.</p>`
+        ? `<p class="ud-kind">Box No. 01 · ships January 4, 2027</p><h3>Six things from Austin</h3><p>Four goods from Austin makers (the coffee is a full-size 8 oz bag), a listening card and a printed field guide.</p>`
         : `<p class="ud-kind">${esc(it.kind)}</p><h3>${esc(it.name)}</h3><p class="ud-maker">${esc(it.maker)}</p><p>${esc(it.text)}</p>`;
     }
     const START = 0.06, STEP = 0.15;                               // when each photo lands
@@ -613,7 +640,7 @@
           <h3 id="plan-${p.id}">${p.name}</h3>
           <p class="plan-tag">${p.tag}</p>
           <div class="price">${money(pr)}<small>/box</small></div>
-          <div class="was">${bill > 1 ? `<s>${money(p.price)}</s> billed every ${bill} months` : "Billed monthly"}</div>
+          <div class="was">${bill > 1 ? `<s>${money(p.price)}</s> · ${money(pr * bill)} billed every ${bill} months` : "Billed monthly"}</div>
           <ul>${p.perks.map(x => `<li>${x}</li>`).join("")}</ul>
           <button class="btn ${p.featured ? "btn-accent" : "btn-ghost"} btn-block" data-plan="${p.id}">Choose ${p.name}</button>
         </article>`;
@@ -642,6 +669,7 @@
 
   /* Plans: "find your box" quiz */
   const quizCard = $("#quizCard");
+  const quizBill = () => { const b = $(".seg[data-bill].is-active"); return b ? +b.dataset.bill : 1; };
   if (quizCard) {
     let qi = 0, answers = [];
     const renderQuiz = () => {
@@ -659,11 +687,10 @@
         answers.forEach((a, i) => Object.entries(QUIZ[i].a[a].s).forEach(([k, v]) => { score[k] += v; }));
         const pick = PLANS.slice().sort((a, b) => score[b.id] - score[a.id] || (b.featured ? 1 : 0) - (a.featured ? 1 : 0))[0];
         quizCard.innerHTML = `<p class="quiz-step">Your match</p>
-          <span class="stamp stamp-red quiz-stamp" aria-hidden="true">Your<br><b>${pick.name}</b></span>
-          <h3 id="quizQ" tabindex="-1">${pick.name}: ${money(pick.price)} a box</h3>
+          <h3 id="quizQ" tabindex="-1">${pick.name}: ${money(pick.price * (1 - BILL_DISCOUNT[quizBill()]))} a box${quizBill() > 1 ? `, billed every ${quizBill()} months` : ""}</h3>
           <p>${pick.tag}: ${listJoin(pick.perks.slice(0, 3).map(lowerFirst))}.</p>
           <div class="cta-row"><button type="button" class="btn btn-accent" id="quizGo">Order ${pick.name}</button><button type="button" class="btn btn-ghost" id="quizAgain">Start over</button></div>`;
-        $("#quizGo").addEventListener("click", () => openSubscribe({ plan: pick.id, bill: 1 }));
+        $("#quizGo").addEventListener("click", () => openSubscribe({ plan: pick.id, bill: quizBill() }));
         $("#quizAgain").addEventListener("click", () => { qi = 0; answers = []; renderQuiz(); $("#quizQ").focus(); });
       }
       if (document.activeElement && quizCard.contains(document.activeElement) === false && qi > 0) $("#quizQ").focus({ preventScroll: true });
@@ -904,7 +931,8 @@
   }
   const photoCredits = $("#photoCredits");                   // Credits page: one row per photo
   if (photoCredits) {
-    photoCredits.innerHTML = Object.values(PHOTOS).map(ph => `<tr><th scope="row"><a href="https://commons.wikimedia.org/wiki/${ph.file}">${esc(ph.alt)}</a></th><td>${esc(ph.by)}</td><td>${esc(ph.lic)}</td></tr>`).join("");
+    photoCredits.innerHTML = Object.values(PHOTOS).map(ph => `<tr><th scope="row"><a href="https://commons.wikimedia.org/wiki/${ph.file}">${esc(ph.alt)}</a></th><td>${esc(ph.by)}</td><td>${esc(ph.lic)}</td></tr>`).join("") +
+      PRODUCT_PHOTOS.map(ph => `<tr><th scope="row"><a href="${ph.url}">${esc(ph.alt)}</a></th><td>${esc(ph.by)}</td><td>${esc(ph.lic)}</td></tr>`).join("");
   }
   const impactBtn = $("#impactBtn");
   if (impactBtn) impactBtn.addEventListener("click", () => openCity(CITIES[0].id));

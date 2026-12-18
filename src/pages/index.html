@@ -4,7 +4,7 @@
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <h1 id="heroTitle">Local goods from a different American city, delivered every month.</h1>
-          <p class="lead">Each Marlowby box holds five to six products from independent makers in one city, plus a field guide to the place they come from. January's box comes from Austin, Texas.</p>
+          <p class="lead">Each Signature box holds four or five goods from independent makers in one city, a cultural experience card and a printed field guide. January's box comes from Austin, Texas.</p>
           <ul class="hero-facts">
             <li><b>From $29</b><span>per box</span></li>
             <li><b>Free</b><span>shipping, lower 48</span></li>
@@ -17,24 +17,39 @@
           <p class="hero-note">Skip or cancel any month. You're only charged when your box ships.</p>
         </div>
         <figure class="hero-box" aria-labelledby="hbTitle">
-          <div class="box-scene">
-            <div class="box-lid" aria-hidden="true">
-              <span class="lid-mark">M</span>
-              <span class="lid-name">Marlowby</span>
-              <span class="lid-line">Box No. 01 &middot; Austin, Texas &middot; January 2027</span>
-            </div>
-            <div class="box-tray">
-              <ul class="box-inner" aria-label="Items in the Austin box">
-                <li class="bx bx-coffee"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/A_bag_of_coffee_J1.jpg/960px-A_bag_of_coffee_J1.jpg" alt="Roasted coffee beans in an open burlap sack" width="960" height="640" decoding="async" fetchpriority="high"><span class="bx-tag"><b>Single-origin coffee</b>Barton Springs Roasters</span></li>
-                <li class="bx"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Molcajete_con_salsa_roja_mexicana_-_3.jpg/500px-Molcajete_con_salsa_roja_mexicana_-_3.jpg" alt="Red salsa in a stone molcajete" width="500" height="333" decoding="async"><span class="bx-tag"><b>Chipotle salsa</b>Lone Star Salsa Co.</span></li>
-                <li class="bx"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Jovi_Waqa_2016_%28Unsplash%29.jpg/500px-Jovi_Waqa_2016_%28Unsplash%29.jpg" alt="Candles glowing in glass jars" width="500" height="333" decoding="async"><span class="bx-tag"><b>Cedar &amp; sage candle</b>Bluebonnet Candle Works</span></li>
-                <li class="bx"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Postcards_%28Unsplash%29.jpg/500px-Postcards_%28Unsplash%29.jpg" alt="A spread of illustrated postcards" width="500" height="333" decoding="async"><span class="bx-tag"><b>Letterpress postcards</b>Eastside Print Shop</span></li>
-                <li class="bx bx-guide"><span class="guide-card"><small>City field guide</small><b>Austin</b><span>24 pages &middot; maps, makers, where to eat</span></span></li>
-              </ul>
+          <div class="mb-stage">
+            <div class="mb-shadow" aria-hidden="true"></div>
+            <div class="mb" role="img" aria-label="An open burgundy Marlowby box with a bag of coffee, a jar of salsa, a candle in a glass, a postcard and an Austin field guide rising out of it">
+              <!-- the box: each wall has an outer (burgundy) and an inner (kraft) face -->
+              <div class="mb-f mb-floor"></div>
+              <div class="mb-f mb-back-in"></div><div class="mb-f mb-back-out"></div>
+              <div class="mb-f mb-left-in"></div><div class="mb-f mb-left-out"><span class="mb-side">Local goods &middot; one city a month</span></div>
+              <div class="mb-f mb-right-in"></div><div class="mb-f mb-right-out"></div>
+              <!-- the January goods, standing up in the box -->
+              <div class="mb-item mb-prod mb-i1"><img src="img/products/coffee-bag.png" alt="" width="318" height="380" decoding="async" fetchpriority="high"><span class="bag-label"><small>Barton Springs</small><b>Roasters</b><em>Single-origin coffee</em><span>Whole bean &middot; 8 oz &middot; Austin, TX</span></span></div>
+              <div class="mb-item mb-prod mb-i2"><img src="img/products/salsa-jar.png" alt="" width="259" height="340" decoding="async"><span class="jar-label"><b>Lone Star</b>Chipotle salsa</span></div>
+              <div class="mb-item mb-prod mb-i3"><img src="img/products/candle.png" alt="" width="266" height="340" decoding="async"></div>
+              <div class="mb-item mb-prod mb-i4"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Collection-_Cooper_Postcard_Collection_%2815464365628%29.jpg/500px-Collection-_Cooper_Postcard_Collection_%2815464365628%29.jpg" alt="" width="500" height="318" decoding="async"></div>
+              <div class="mb-item mb-i5 mb-guide"><small>City field guide</small><b>Austin</b><span>24 pages &middot; maps, makers, where to eat</span></div>
+              <div class="mb-f mb-front-in"></div>
+              <div class="mb-f mb-front-out"><svg class="mb-icon" viewBox="0 0 64 64" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M32 27.5 24.6 17.2A9.6 9.6 0 1 1 39.4 17.2Z M32 6.2a5.6 5.6 0 1 0 0.001 0Z M32 8.3a3.5 3.5 0 1 1 -0.001 0Z"/><path d="M17 35.2 32 29.6 47 35.2 32 40.8Z"/><path d="M8.5 38.6 30.2 46.6 27.9 50.4 6.2 42.4Z"/><path d="M55.5 38.6 33.8 46.6 36.1 50.4 57.8 42.4Z"/><path d="M11.5 44.2 31.2 51.2 31.2 63 11.5 55.8Z"/><path d="M52.5 44.2 32.8 51.2 32.8 63 52.5 55.8Z"/></svg><span class="wordmark"></span><span class="mb-line">Box No. 01 &middot; Austin, Texas &middot; January 2027</span></div>
+              <!-- lid, hinged at the back edge -->
+              <div class="mb-lid">
+                <div class="mb-lid-out"><svg class="mb-icon" viewBox="0 0 64 64" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M32 27.5 24.6 17.2A9.6 9.6 0 1 1 39.4 17.2Z M32 6.2a5.6 5.6 0 1 0 0.001 0Z M32 8.3a3.5 3.5 0 1 1 -0.001 0Z"/><path d="M17 35.2 32 29.6 47 35.2 32 40.8Z"/><path d="M8.5 38.6 30.2 46.6 27.9 50.4 6.2 42.4Z"/><path d="M55.5 38.6 33.8 46.6 36.1 50.4 57.8 42.4Z"/><path d="M11.5 44.2 31.2 51.2 31.2 63 11.5 55.8Z"/><path d="M52.5 44.2 32.8 51.2 32.8 63 52.5 55.8Z"/></svg><span class="wordmark"></span></div>
+                <div class="mb-lid-in"><span class="mb-hello">Welcome to Austin.</span><span class="mb-hello-sub">Every item in this box was made within 20 miles of the Texas State Capitol.</span></div>
+                <div class="mb-flap"><div class="mb-flap-out"></div><div class="mb-flap-in"></div></div>
+              </div>
             </div>
             <p class="box-price"><span>The Austin Box</span><b>$44</b><small>Signature &middot; 6 items</small></p>
           </div>
-          <figcaption class="hb-foot"><span id="hbTitle">Inside the January box: five products from Austin makers and a printed city guide.</span> <a href="#inside">See every item &rarr;</a></figcaption>
+          <ol class="mb-legend" aria-label="In the January box">
+            <li><b>Single-origin coffee</b>Barton Springs Roasters</li>
+            <li><b>Chipotle salsa</b>Lone Star Salsa Co.</li>
+            <li><b>Cedar &amp; sage candle</b>Bluebonnet Candle Works</li>
+            <li><b>Letterpress postcards</b>Eastside Print Shop</li>
+            <li><b>Listening card + field guide</b>Picked by East Austin venues</li>
+          </ol>
+          <figcaption class="hb-foot"><span id="hbTitle">The January Signature box: four goods from Austin makers, a listening card and a city guide.</span> <a href="#inside">See every item &rarr;</a></figcaption>
         </figure>
       </div>
     </section>
@@ -73,7 +88,7 @@
             <p class="eyebrow">How it works</p>
             <h2 id="howTitle">How it works</h2>
           </div>
-          <p class="sub">Ordering takes two minutes. Then we handle the scouting, curating and shipping, and you get a new city every month.</p>
+          <p class="sub">Pick a plan and a start month. We ship a new city's box on the first Monday of each month.</p>
         </header>
         <ol class="trail" id="trail">
           <li class="trail-stop reveal"><span class="trail-num">01</span><h3>Pick a plan</h3><p>Petite, Signature or Reserve. Pay monthly, or save up to 15%.</p></li>
@@ -143,7 +158,7 @@
               <figcaption><strong>Rosewater Tea Merchants</strong><small>Portland, OR · February 2027 box</small></figcaption>
             </figure>
             <figure class="quote reveal">
-              <blockquote>“They asked for our story, not just our product. Every box tells customers who made what's inside. That's why we said yes.”</blockquote>
+              <blockquote>“They print our story in the field guide, so customers know who made the salsa. That's why we said yes.”</blockquote>
               <figcaption><strong>Music Row Hot Sauce</strong><small>Nashville, TN · March 2027 box</small></figcaption>
             </figure>
           </div>
@@ -165,7 +180,7 @@
             <article class="value stamp-card stamp-card-red"><span class="v-icon" aria-hidden="true">◆</span><h3>Fair to makers</h3><p>We pay above wholesale, and we pay up front.</p></article>
             <article class="value stamp-card stamp-card-blue"><span class="v-icon" aria-hidden="true">◎</span><h3>Plastic-free</h3><p>Kraft board, paper padding, paper tape. Nothing else.</p></article>
             <article class="value stamp-card stamp-card-ochre"><span class="v-icon" aria-hidden="true">✦</span><h3>Gives back locally</h3><p>Every box funds a nonprofit in that month's city.</p></article>
-            <article class="value stamp-card stamp-card-green"><span class="v-icon" aria-hidden="true">▲</span><h3>Honest and open</h3><p>Every maker's story and full ingredient lists, in print.</p></article>
+            <article class="value stamp-card stamp-card-green"><span class="v-icon" aria-hidden="true">▲</span><h3>Printed ingredient lists</h3><p>Every maker's story and full ingredient lists, in print.</p></article>
           </div>
         </div>
       </div>

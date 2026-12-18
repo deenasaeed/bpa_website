@@ -10,7 +10,7 @@ src/pages/, and this script wraps it in src/layout.html to write the finished
 Run it after editing anything in src/:
     python3 build.py
 
-The finished pages need no server-side code and work offline.
+The finished pages need no server-side code.
 """
 import hashlib
 import pathlib
@@ -31,6 +31,7 @@ NAV = [
 ]
 
 POSTCARD = (SRC / "postcard.html").read_text()
+SITE = "https://marlowby.example.com/"  # placeholder domain, same as sitemap.xml
 
 
 def version():
@@ -45,7 +46,7 @@ def nav_links(current):
     rows = []
     for i, (key, href, label) in enumerate(NAV, 1):
         cur = ' aria-current="page"' if key == current else ""
-        rows.append(f'      <li><a class="drawer-link" href="{href}"{cur}><span>{i:02d}</span>{label}</a></li>')
+        rows.append(f'      <li><a class="drawer-link" href="{href}"{cur}>{label}</a></li>')
     cur = ' aria-current="page"' if current == "credits" else ""
     rows.append(f'      <li class="drawer-small"><a href="credits.html"{cur}>Credits &amp; works cited</a></li>')
     return "\n".join(rows)
@@ -75,6 +76,7 @@ def build():
             "content": body.rstrip(),
             "postcard": "" if meta.get("postcard") == "no" else POSTCARD.rstrip(),
             "head_extra": meta.get("head", ""),
+            "canonical": SITE + ("" if page_file.name == "index.html" else page_file.name),
         }
         for key, val in fields.items():
             html = html.replace("{{" + key + "}}", val)

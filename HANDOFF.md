@@ -5,7 +5,7 @@
 - Marlowby is a fictional, pre-launch subscription box. Each month's box holds local goods, small businesses and a cultural experience from one US city.
   - The first box ships **January 4, 2027** from Austin.
   - The route runs Austin (January) to Seattle (December), 12 cities in all.
-  - Use "Pre-order" wording, never "subscribe now".
+  - Use "Order" wording (the user asked on Dec 18 to drop "Pre-order" everywhere); never "subscribe now". Only the hidden schema.org `PreOrder` availability in plans.html JSON-LD keeps the term.
 - Plans, cheapest first: **Petite $29, Signature $44, Reserve $69**.
   - Signature is the featured plan ("Founders' pick").
   - Each box gives a fixed $1 / $1 / $2 to a local nonprofit.
@@ -109,6 +109,36 @@ The old hero elements are gone: the notebook spread, the luggage tag, the stats 
 - Remove dead CSS: the older blocks are now overridden.
 - Run an independent re-grade.
 - The best upgrade is still a real photo of a mock Marlowby box for the hero, taken by the team.
+
+**v6: logo (Dec 18)**
+- New box-and-pin icon (inline SVG, `.brand-icon`) and a "Marlowby" wordmark traced from the team's logo art, `img/marlowby-wordmark.png`, drawn as a CSS mask (`.wordmark`, so it takes `currentColor`). Used in the header, menu drawer, footer, favicon and the hero box lid. Styles are in the `v6:` block at the end of `css/styles.css`.
+- `deploy.yml` now copies `img/` too.
+- Preview note: macOS blocks `python3` from reading the Desktop folder, so `preview_start` fails. Workaround: `rsync -a --exclude .git ./ <scratchpad>/site/`, then serve that copy on port 8090 and re-sync after each build.
+
+**Re-grade (Dec 18): 218/300.** Layout 47, Graphics 40, Content 44, Technical 45, Navigation 42, Submission 0 (all-or-nothing: placeholder team names, photo citations lack URLs).
+
+**v7 (Dec 18), fixes from that grade plus a user request**
+- Hero box rebuilt at the user's request, modelled on a photo they sent of an open kraft mailer: a true 3D CSS box (`.mb-*`, `v7` block at the end of `css/styles.css`). It is burgundy with a cream Marlowby print outside and kraft inside, and the lid is hinged at the back with "Welcome to Austin." printed inside it. The January goods stand up out of the box as photo cards. On load the lid opens once, then the goods rise (turned off for reduced-motion users). It animates `transform` and `translate` directly; animating `@property` variables left Chrome showing a stale frame. A numbered item list sits under the box. At ≤960px the box sits between the h1 and the lead, so it shows above the fold on phones.
+- "Order" became "Pre-order" everywhere; later the same day the user asked for plain "Order" instead, and every visible "Pre-order" was changed back.
+- Checkout asks for a street, city, state and ZIP address (the recipient's for gifts). Consent text changes for monthly, prepaid and gift orders, and links to the new `terms.html` (terms of sale, damaged items, refunds, privacy). Gift confirmation mentions the card only when there is a note.
+- One item count everywhere: Petite 3 goods, Signature 4–5 (one full-size), Reserve 6–8. The January Signature box = 4 goods + listening card + field guide = 6 items.
+- 12-month toggle shows the total ("$295.80 billed every 12 months"). The quiz price follows the billing toggle; the quiz stamp is gone.
+- Rewrote the AI-sounding copy: all 12 city taglines and blurbs now list real items; also the mission, values, quote, plans, how-it-works and newsletter copy. The newsletter label is now "Email address" and it links to the privacy policy.
+- Canonical tags (built by `build.py` from `SITE`), `terms.html` in the sitemap and footer, and 2 new FAQs (damaged items, refunds).
+- Tested: no console errors on any page, monthly/3-month/gift checkout end to end, no sideways scroll at 375px on the home page.
+
+**v8 (Dec 18)**
+- Menu and footer: background is the espresso brown #1F1813 (same as body text, price tag, dark buttons). Menu links have no numbers; the menu button says "Order your first box".
+- Hero box now holds real products, not photo cards: `img/products/coffee-bag.png`, `salsa-jar.png` and `candle.png`. These were cut out of openly licensed photos (downloaded with the user's OK) using macOS Vision's subject cut-out, via a small Swift tool kept in the session scratchpad, not the project. Our own maker labels are drawn over the bag (`.bag-label`) and the jar (`.jar-label`), so no real brand shows. The postcard is a hotlinked public-domain scan; the field guide is HTML. The sources are credited on the Credits page through `PRODUCT_PHOTOS` in `js/data.js`.
+
+**Grader items still open**
+- Offline: photos load from Wikimedia and Archivo from Google Fonts; NLC has no internet. Needs the user's OK to download them into `img/` and `fonts/`.
+- Credits: real team names; MLA citations with URL and access date; the logo line wrongly says it was built in SVG (the wordmark is `img/marlowby-wordmark.png`); the "Graphics & media" role mentions drawings and stamps.
+- Inner-page hero photos don't match their captions (how-it-works camera "Everything in one box", plans postcards, about produce stall, FAQ honey).
+- Off-palette navy/blue (`--navy`, `--blue`, `#3D5A80` in `SPLIT`), plus the default blue clear-✕ in the search inputs.
+- Scroll-reveal cards look blank while scrolling; the pinned unbox section is 2,600px on phones.
+- Dead CSS (`--unused-photo-scene`, the old Libre Caslon/Source Sans variables), eyebrows that repeat the h1, the gift 6-box 10% discount mentioned nowhere else, and the passport stamps on the route page.
+- Commit `img/` (still untracked).
 
 ## Latest user feedback (most important)
 The user says the site **still looks too cartoony**. They want it to look like a real company actually selling a product. They also say too much of the copy **sounds AI-written**, and that **the hero doesn't show the product clearly**.
