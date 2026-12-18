@@ -143,7 +143,7 @@ const CITIES = [
 /* Real photographs, all openly licensed on Wikimedia Commons.
    photoURL(key, width) builds a Commons thumbnail link; width must be
    one of Wikimedia's standard sizes (330, 500, 960, 1280).
-   Every photo is credited on the Credits page. */
+   Every photo is cited in the Works Cited PDF (tools/works_cited.py). */
 /* Product cut-outs in the home-page box (img/products). The team cut each product out of
    the original photo with macOS's subject cut-out and printed our makers' labels over
    the bag and jar, so no real brand shows. */
@@ -336,8 +336,7 @@ const PAGES = [
   { t: "About Marlowby", d: "Our mission, values and where your money goes.", u: "about.html", k: "mission values story company team founders" },
   { t: "Where your money goes", d: "How the price of a box is split.", u: "about.html#money", k: "money nonprofit charity donation give back" },
   { t: "FAQ", d: "Answers about billing, shipping, allergies and gifts.", u: "faq.html", k: "help questions support" },
-  { t: "Contact us", d: "Send the Marlowby team a question.", u: "faq.html#contact", k: "contact email support help phone" },
-  { t: "Credits & works cited", d: "Sources, photo credits, team roles and AI usage.", u: "credits.html", k: "credits sources citations team ai" }
+  { t: "Contact us", d: "Send the Marlowby team a question.", u: "faq.html#contact", k: "contact email support help phone" }
 ];
 
 /* Hand-traced outline of the contiguous United States, as [longitude, latitude] points.

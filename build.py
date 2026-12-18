@@ -47,8 +47,6 @@ def nav_links(current):
     for i, (key, href, label) in enumerate(NAV, 1):
         cur = ' aria-current="page"' if key == current else ""
         rows.append(f'      <li><a class="drawer-link" href="{href}"{cur}>{label}</a></li>')
-    cur = ' aria-current="page"' if current == "credits" else ""
-    rows.append(f'      <li class="drawer-small"><a href="credits.html"{cur}>Credits &amp; works cited</a></li>')
     return "\n".join(rows)
 
 

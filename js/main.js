@@ -929,11 +929,6 @@
     givingTable.innerHTML = `<thead><tr><th scope="col">Box</th><th scope="col">City</th><th scope="col">Supports</th></tr></thead><tbody>` +
       CITIES.map(c => `<tr><th scope="row">No. ${routeNo(c)} · ${c.month}</th><td>${esc(c.name)}</td><td>${esc(c.nonprofit[0].toUpperCase() + c.nonprofit.slice(1))}</td></tr>`).join("") + "</tbody>";
   }
-  const photoCredits = $("#photoCredits");                   // Credits page: one row per photo
-  if (photoCredits) {
-    photoCredits.innerHTML = Object.values(PHOTOS).map(ph => `<tr><th scope="row"><a href="https://commons.wikimedia.org/wiki/${ph.file}">${esc(ph.alt)}</a></th><td>${esc(ph.by)}</td><td>${esc(ph.lic)}</td></tr>`).join("") +
-      PRODUCT_PHOTOS.map(ph => `<tr><th scope="row"><a href="${ph.url}">${esc(ph.alt)}</a></th><td>${esc(ph.by)}</td><td>${esc(ph.lic)}</td></tr>`).join("");
-  }
   const impactBtn = $("#impactBtn");
   if (impactBtn) impactBtn.addEventListener("click", () => openCity(CITIES[0].id));
 
