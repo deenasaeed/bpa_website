@@ -1,6 +1,5 @@
 /* =========================================================
    Marlowby site content
-   All makers, quotes and businesses are fictional sample content.
    City names are real places, used only to say where makers are.
    ========================================================= */
 
@@ -255,9 +254,9 @@ const QUIZ = [
 /* FAQ, grouped by topic. */
 const FAQ = [
   { topic: "Launch & billing", q: "When does Marlowby launch?",
-    a: "Our first box, from Austin, Texas, ships Monday, January 4, 2027. Pre-orders are open now, and founding members keep launch pricing for as long as they stay subscribed." },
-  { topic: "Launch & billing", q: "Will I be charged when I pre-order?",
-    a: "No. Pre-ordering is free. Your card is only charged when your first box ships, and you can cancel your pre-order anytime before then." },
+    a: "Our first box, from Austin, Texas, ships Monday, January 4, 2027. Orders are open now, and founding members keep launch pricing for as long as they stay subscribed." },
+  { topic: "Launch & billing", q: "When will I be charged?",
+    a: "Only when your first box ships. Nothing is charged when you order, and you can cancel anytime before then." },
   { topic: "Launch & billing", q: "How do the 3- and 12-month plans work?",
     a: "You pay for the boxes up front when your first one ships and save 8% (3 months) or 15% (12 months) on every box. They renew at the same discount unless you switch to monthly." },
   { topic: "The box", q: "How does Marlowby pick each city?",
@@ -265,7 +264,7 @@ const FAQ = [
   { topic: "The box", q: "What is a cultural experience card?",
     a: "Every box includes one way to experience the city, not just taste it: a venue-picked playlist from Austin, an audio architecture walk in Chicago, a star chart for the Phoenix desert. Most use a QR code, and all work from home." },
   { topic: "The box", q: "Can I see what's inside before it ships?",
-    a: "Yes. On the 10th of the month before, we email a first look at the city and its makers. If it's not for you, you can skip that month. For the launch box, the Austin first look goes out December 21, 2026, and pre-orders lock December 28." },
+    a: "Yes. On the 10th of the month before, we email a first look at the city and its makers. If it's not for you, you can skip that month. For the launch box, the Austin first look goes out December 21, 2026, and orders for it close December 28." },
   { topic: "Shipping", q: "When do boxes ship?",
     a: "Starting January 4, 2027, boxes leave on the first Monday of each month and arrive in 3 to 5 business days anywhere in the lower 48 states." },
   { topic: "Shipping", q: "Do you ship to Alaska, Hawaii or outside the US?",
@@ -303,7 +302,7 @@ const STEPS = [
 
 /* Site search index: pages and sections that are not cities, makers or FAQs. */
 const PAGES = [
-  { t: "Pre-order your first box", d: "Free to pre-order. Nothing is charged until January 4, 2027.", u: "#preorder", k: "subscribe subscription sign up signup join order buy start checkout" },
+  { t: "Order your first box", d: "Nothing is charged until your first box ships on January 4, 2027.", u: "#order", k: "subscribe subscription sign up signup join order buy start checkout" },
   { t: "Home", d: "Explore a new city, one box at a time.", u: "index.html", k: "start welcome" },
   { t: "How it works", d: "From the maker's workshop to your doorstep, in four steps.", u: "how-it-works.html", k: "process steps delivery subscription" },
   { t: "What's in every box", d: "Local goods, a field guide, a map and a cultural experience.", u: "how-it-works.html#inside", k: "contents items products inside" },

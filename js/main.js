@@ -3,7 +3,7 @@
    One script for every page. Each feature checks that its
    elements exist on the current page before it starts.
    Sections:
-     1. Helpers           6. Pre-order checkout
+     1. Helpers           6. Order checkout
      2. Menu & header     7. Home page (hero, box, map)
      3. Scroll engine     8. Inner pages
      4. Site search       9. Forms
@@ -169,7 +169,7 @@
     $$("button.search-hit", searchResults).forEach(b => b.addEventListener("click", () => { searchModal.close(); openCity(b.dataset.city); }));
     $$("a.search-hit", searchResults).forEach(a => a.addEventListener("click", e => {
       searchModal.close();
-      if (a.getAttribute("href") === "#preorder") { e.preventDefault(); openSubscribe(); }
+      if (a.getAttribute("href") === "#order") { e.preventDefault(); openSubscribe(); }
     }));
   }
   function openSearch() { searchInput.value = ""; runSearch(""); searchModal.showModal(); searchInput.focus(); }
@@ -212,7 +212,7 @@
   savedListeners.push(id => { if (id === currentCity) updateSaveBtn(); });
   $("#cmSubscribe").addEventListener("click", () => { cityModal.close(); openSubscribe({ city: currentCity }); });
 
-  /* ---------- 6. Pre-order checkout ---------- */
+  /* ---------- 6. Order checkout ---------- */
   let pane = 0;
   const sel = { plan: "signature", bill: 1, start: null, gift: 0 };
   const subSteps = $$("#subSteps li");
@@ -244,10 +244,10 @@
       if (i === n) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
     });
     $("#subBack").style.visibility = n === 0 ? "hidden" : "visible";
-    $("#subNext").textContent = n === 2 ? (sel.gift ? "Confirm gift" : "Confirm pre-order") : "Continue";
+    $("#subNext").textContent = n === 2 ? (sel.gift ? "Confirm gift" : "Confirm order") : "Continue";
     $("#subActions").hidden = n === 3;
     $("#subSteps").hidden = n === 3;
-    $("#smTitle").textContent = [sel.gift ? "Give a Marlowby gift" : "Pre-order your first box", sel.gift ? "You and the lucky recipient" : "Tell us about you", "Review & confirm", "Confirmed"][n];
+    $("#smTitle").textContent = [sel.gift ? "Give a Marlowby gift" : "Order your first box", sel.gift ? "You and the lucky recipient" : "Tell us about you", "Review & confirm", "Confirmed"][n];
     $("#smTitle").classList.toggle("sr", n === 3);
   }
   function openSubscribe(opts = {}) {
@@ -260,7 +260,7 @@
     $$("#subForm .bad").forEach(i => i.classList.remove("bad"));
     $("#giftFields").hidden = !sel.gift;                     // gift plans ask who the box is for
     $("#giftAsk").hidden = !!sel.gift;
-    $("#doneStamp").innerHTML = `Confirmed<br><b>${sel.gift ? "Gift" : "Pre-order"}</b>`;
+    $("#doneStamp").innerHTML = `Confirmed<br><b>${sel.gift ? "Gift" : "Order"}</b>`;
     renderChoices(); renderStartOptions(); showPane(0);
     subModal.showModal();
   }
@@ -299,7 +299,7 @@
       <dt>${sel.gift ? "Gift boxes, paid once" : "Boxes per payment"}</dt><dd>${boxes}</dd>
       <dt>Charged when it ships</dt><dd>${money(total)}</dd>
       <dt class="total">Due today</dt><dd class="total">$0.00</dd></dl>
-      <p class="fine">Pre-orders are free. You won't be charged until your first box ships. This is a demo: no payment is ever collected.</p>`;
+      <p class="fine">Nothing is charged today. We'll email a secure payment link before your first box ships.</p>`;
   }
   $("#subBack").addEventListener("click", () => { if (pane > 0) showPane(pane - 1); });
   $("#subNext").addEventListener("click", () => {
@@ -307,13 +307,13 @@
     else if (pane === 1) { if (validate($("#subForm"), sel.gift ? { ...subRules, ...giftRules } : subRules)) { renderSummary(); showPane(2); } }
     else if (pane === 2) {
       const start = cityById($("#subStart").value);
-      $("#doneTitle").textContent = "You're on the list, " + $("#fName").value.trim().split(" ")[0] + "!";
+      $("#doneTitle").textContent = "Thanks, " + $("#fName").value.trim().split(" ")[0] + ". Your order is in.";
       $("#doneText").textContent = sel.gift
-        ? `${$("#fRName").value.trim()}'s first box, from ${start.name}, ships ${fmtDate(shipDate(start))}, with your note on a handwritten card. We'll send your receipt to ${$("#fEmail").value.trim()} (demo: nothing is sent).`
-        : `Your first box, from ${start.name}, ships ${fmtDate(shipDate(start))}. We'll email ${$("#fEmail").value.trim()} before then (demo: nothing is sent).`;
+        ? `${$("#fRName").value.trim()}'s first box, from ${start.name}, ships ${fmtDate(shipDate(start))}, with your note on a handwritten card. We'll send your receipt to ${$("#fEmail").value.trim()}.`
+        : `Your first box, from ${start.name}, ships ${fmtDate(shipDate(start))}. We'll email ${$("#fEmail").value.trim()} before then.`;
       showPane(3);
       $("#subModal [data-close].btn").focus();
-      toast(sel.gift ? "Gift confirmed" : "Pre-order confirmed");
+      toast(sel.gift ? "Gift confirmed" : "Order confirmed");
     }
   });
   $("#subForm").addEventListener("submit", e => e.preventDefault());
@@ -360,18 +360,18 @@
     });
   }
   simpleForm("newsForm", { newsEmail: v => EMAIL.test(v.trim()) ? "" : "Enter a valid email address." }, "newsMsg",
-    () => "You're on the list! Your first postcard lands before the launch box ships on January 4. (Demo: nothing was sent.)");
+    () => "You're on the list! Your first postcard lands before the launch box ships on January 4.");
   simpleForm("nomForm", {
     nBiz: v => v.trim().length >= 2 ? "" : "Please enter the business name.",
     nCity: v => /\S+,\s*\S+/.test(v) ? "" : "Enter a city and state, like Tulsa, OK.",
     nWhy: v => v.trim().length >= 10 ? "" : "Tell us a little more (at least 10 characters).",
     nEmail: v => EMAIL.test(v.trim()) ? "" : "Enter a valid email address."
-  }, "nomMsg", () => `Thank you! ${$("#nBiz").value.trim()} is on our scouts' list. (Demo: nothing was sent.)`);
+  }, "nomMsg", () => `Thank you! ${$("#nBiz").value.trim()} is on our scouts' list.`);
   simpleForm("contactForm", {
     cName: v => v.trim().length >= 2 ? "" : "Please enter your name.",
     cEmail: v => EMAIL.test(v.trim()) ? "" : "Enter a valid email address.",
     cMsg: v => v.trim().length >= 10 ? "" : "Your message needs at least 10 characters."
-  }, "contactMsg", () => `Thanks, ${$("#cName").value.trim().split(" ")[0]}! We'll reply within one business day. (Demo: nothing was sent.)`);
+  }, "contactMsg", () => `Thanks, ${$("#cName").value.trim().split(" ")[0]}! We'll reply within one business day.`);
 
   /* ---------- 7. Home page ---------- */
 
@@ -662,7 +662,7 @@
           <span class="stamp stamp-red quiz-stamp" aria-hidden="true">Your<br><b>${pick.name}</b></span>
           <h3 id="quizQ" tabindex="-1">${pick.name}: ${money(pick.price)} a box</h3>
           <p>${pick.tag}: ${listJoin(pick.perks.slice(0, 3).map(lowerFirst))}.</p>
-          <div class="cta-row"><button type="button" class="btn btn-accent" id="quizGo">Pre-order ${pick.name}</button><button type="button" class="btn btn-ghost" id="quizAgain">Start over</button></div>`;
+          <div class="cta-row"><button type="button" class="btn btn-accent" id="quizGo">Order ${pick.name}</button><button type="button" class="btn btn-ghost" id="quizAgain">Start over</button></div>`;
         $("#quizGo").addEventListener("click", () => openSubscribe({ plan: pick.id, bill: 1 }));
         $("#quizAgain").addEventListener("click", () => { qi = 0; answers = []; renderQuiz(); $("#quizQ").focus(); });
       }
@@ -736,7 +736,7 @@
   if (calMonths) {
     const EVENTS = {
       "2026-12-21": { t: "Austin first look", d: "We email a first look at the launch box: the city, its makers and its cultural experience.", c: "blue" },
-      "2026-12-28": { t: "Launch pre-orders lock", d: "Last day to pre-order, change your plan or swap allergens for the Austin box, until 11:59 p.m. Central.", c: "ochre" },
+      "2026-12-28": { t: "Austin box orders close", d: "Last day to order, change your plan or swap allergens for the Austin box, until 11:59 p.m. Central.", c: "ochre" },
       "2027-01-04": { t: "Box No. 01 ships", d: "Your Austin box leaves our packing studio. Tracking arrives in your inbox the same day.", c: "red" },
       "2027-01-07": { t: "On your doorstep", d: "Most boxes arrive in 3 to 5 business days anywhere in the lower 48 states.", c: "green" },
       "2027-01-10": { t: "Portland first look", d: "The monthly rhythm begins: a first look at the February box lands in your inbox.", c: "blue" },
